@@ -626,6 +626,9 @@ dialog[open] .rd-box,dialog[open] .voucher-box{animation:dlgIn .4s cubic-bezier(
 .voucher-type-opt .vt-sub{font-size:.8rem;color:var(--muted)}
 .voucher-type-opt:has(input:checked){border-color:var(--olive);background:var(--cream);box-shadow:inset 0 0 0 1px var(--olive)}
 .voucher-type-opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:1px}
+.voucher-occ-opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.voucher-occ-opts .voucher-type-opt{padding:12px 12px;text-align:center;align-items:center}
+.voucher-occ-other{margin-top:10px}
 .voucher-type-note{margin:8px 0 0;font-size:.86rem;line-height:1.5;color:var(--muted)}
 .voucher-phone{display:flex;gap:8px}
 .voucher-phone select{flex:0 0 auto;width:auto;padding-inline:10px 6px}
@@ -702,6 +705,7 @@ dialog[open] .rd-box,dialog[open] .voucher-box{animation:dlgIn .4s cubic-bezier(
   .accordion-inner{padding-left:4px}
   .accordion-icon{width:32px;height:32px}
   .voucher-row{grid-template-columns:minmax(0,1fr)}
+  .voucher-occ-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .strip{font-size:1.05rem;padding-block:16px}
 }
 @media (max-width:360px){
@@ -1742,6 +1746,35 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
 </div>
 <p class="voucher-type-note" hidden="" id="vTypeNote">Fyzickú poukážku si vyzdvihnete osobne na salóne po dohode, Winterova 1745/41, Piešťany.</p>
 </fieldset>
+<fieldset class="voucher-field voucher-type">
+<legend>Príležitosť</legend>
+<div class="voucher-type-opts voucher-occ-opts">
+<label class="voucher-type-opt">
+<input checked="" name="Príležitosť" type="radio" value="Vianoce"/>
+<span class="vt-title">Vianoce</span>
+</label>
+<label class="voucher-type-opt">
+<input name="Príležitosť" type="radio" value="Narodeniny"/>
+<span class="vt-title">Narodeniny</span>
+</label>
+<label class="voucher-type-opt">
+<input name="Príležitosť" type="radio" value="Meniny"/>
+<span class="vt-title">Meniny</span>
+</label>
+<label class="voucher-type-opt">
+<input name="Príležitosť" type="radio" value="Sviatok"/>
+<span class="vt-title">Sviatok</span>
+</label>
+<label class="voucher-type-opt">
+<input name="Príležitosť" type="radio" value="Iná príležitosť"/>
+<span class="vt-title">Iná</span>
+</label>
+</div>
+<div class="voucher-field voucher-occ-other" hidden="" id="vOccOtherWrap">
+<label for="vOccOther">Aká príležitosť? (nepovinné)</label>
+<input autocomplete="off" id="vOccOther" name="Iná príležitosť (upresnenie)" type="text"/>
+</div>
+</fieldset>
 <div class="voucher-field">
 <label for="vRecipient">Meno a priezvisko obdarovanej osoby</label>
 <input autocomplete="off" id="vRecipient" name="Obdarovaná osoba" required="" type="text"/>
@@ -1945,6 +1978,14 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
         if(typeNote) typeNote.hidden = !(c && /^Fyzick/.test(c.value));
       }
       form.querySelectorAll('input[name="Typ poukážky"]').forEach(function(r){ r.addEventListener('change', syncType); });
+      var occWrap = document.getElementById('vOccOtherWrap');
+      function syncOcc(){
+        var c = form.querySelector('input[name="Príležitosť"]:checked');
+        var show = !!(c && /^Iná/.test(c.value));
+        if(occWrap){ occWrap.hidden = !show; var i = occWrap.querySelector('input'); if(i){ i.disabled = !show; if(!show) i.value = ''; } }
+      }
+      form.querySelectorAll('input[name="Príležitosť"]').forEach(function(r){ r.addEventListener('change', syncOcc); });
+      syncOcc();
 
       form.addEventListener('submit', function(e){
         e.preventDefault();
@@ -1962,7 +2003,7 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
         data.delete('Predvoľba');
         fetch(form.action, { method:'POST', body:data, headers:{ 'Accept':'application/json' } })
           .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); })
-          .then(function(){ form.reset(); syncType(); form.hidden = true; ok.hidden = false; })
+          .then(function(){ form.reset(); syncType(); syncOcc(); form.hidden = true; ok.hidden = false; })
           .catch(function(){ err.hidden = false; })
           .then(function(){ btn.disabled = false; });
       });
@@ -2073,6 +2114,13 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
       "Zašleme e-mailom":"Sent by e-mail",
       "Fyzická":"Printed",
       "Vyzdvihnutie po dohode":"Pick up by arrangement",
+      "Príležitosť":"Occasion",
+      "Vianoce":"Christmas",
+      "Narodeniny":"Birthday",
+      "Meniny":"Name day",
+      "Sviatok":"Holiday",
+      "Iná":"Other",
+      "Aká príležitosť? (nepovinné)":"What occasion? (optional)",
       "Fyzickú poukážku si vyzdvihnete osobne na salóne po dohode, Winterova 1745/41, Piešťany.":"You can pick up the printed voucher in person at the salon by arrangement, Winterova 1745/41, Piešťany.",
       "Telefón":"Phone",
       "E-mail":"E-mail",
@@ -2187,6 +2235,13 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
       "Zašleme e-mailom":"Versand per E-Mail",
       "Fyzická":"Gedruckt",
       "Vyzdvihnutie po dohode":"Abholung nach Vereinbarung",
+      "Príležitosť":"Anlass",
+      "Vianoce":"Weihnachten",
+      "Narodeniny":"Geburtstag",
+      "Meniny":"Namenstag",
+      "Sviatok":"Feiertag",
+      "Iná":"Anderer",
+      "Aká príležitosť? (nepovinné)":"Welcher Anlass? (optional)",
       "Fyzickú poukážku si vyzdvihnete osobne na salóne po dohode, Winterova 1745/41, Piešťany.":"Den gedruckten Gutschein holen Sie nach Vereinbarung persönlich im Salon ab, Winterova 1745/41, Piešťany.",
       "Telefón":"Telefon",
       "E-mail":"E-Mail",
@@ -2301,6 +2356,13 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
       "Zašleme e-mailom":"Надішлемо e-mailом",
       "Fyzická":"Друкований",
       "Vyzdvihnutie po dohode":"Отримання за домовленістю",
+      "Príležitosť":"Нагода",
+      "Vianoce":"Різдво",
+      "Narodeniny":"День народження",
+      "Meniny":"Іменини",
+      "Sviatok":"Свято",
+      "Iná":"Інша",
+      "Aká príležitosť? (nepovinné)":"Яка нагода? (необовʼязково)",
       "Fyzickú poukážku si vyzdvihnete osobne na salóne po dohode, Winterova 1745/41, Piešťany.":"Друкований сертифікат можна забрати особисто в салоні за домовленістю, Winterova 1745/41, Piešťany.",
       "Telefón":"Телефон",
       "E-mail":"E-mail",
