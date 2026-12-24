@@ -958,6 +958,8 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
   .brand img{width:66px;height:66px}
   .brand-text strong{font-size:1.3rem}
   .nav-right{order:2;flex:0 0 auto}
+  nav#primary-nav{min-width:0}
+  .menu li:not(.menu-pill){flex:1 0 auto;text-align:center}
 }
 @media (max-width:980px){
   .rit-grid.has-open .rc.is-open{grid-template-columns:minmax(0,1fr)}
@@ -969,6 +971,11 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
   .brand-text small{font-size:.48rem;letter-spacing:.16em}
   .lang-switch{gap:0}
   .lang-opt{padding:6px 4px;font-size:.66rem;letter-spacing:.06em}
+  .menu{gap:0;padding:4px;font-size:clamp(.72rem,3.45vw,.86rem)}
+  .menu a{padding:10px clamp(3px,1.7vw,10px)}
+  .menu-pill{top:4px;bottom:4px}
+  html[lang="de"] .menu,html[lang="uk"] .menu{font-size:clamp(.68rem,3.25vw,.86rem)}
+  html[lang="de"] .menu a,html[lang="uk"] .menu a{padding-inline:clamp(3px,1.3vw,10px)}
 }
 @media (max-width:360px){
   .brand img{width:46px !important;height:46px !important}
@@ -1627,7 +1634,7 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
       <div class="foot-cta">
         <h2><span class="h1-line">Pusti to</span> <span class="h1-line">po vode.</span></h2>
         <p>Vyberte si rituál a zarezervujte si presný dátum a čas jednoducho online cez náš rezervačný systém.</p>
-        <p class="foot-voucher-note"><strong>Máte darčekovú poukážku?</strong> <span>Pri rezervácii uveďte jej číslo do poznámky.</span></p>
+        <p class="foot-voucher-note"><strong>Máte darčekovú poukážku?</strong> <span>Pri rezervácii uveďte jej číslo do komentára.</span></p>
         <div class="cta">
           <a class="btn btn-gold" href="https://system.easybooking.sk/x/head-spa" target="_blank" rel="noopener noreferrer"><span>Rezervovať termín</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
           <button class="btn btn-ghost" type="button" data-open-voucher>Darčeková poukážka</button>
@@ -2450,7 +2457,7 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
       "Pusti to": "Let it",
       "po vode.": "flow.",
       "Máte darčekovú poukážku?": "Do you have a gift voucher?",
-      "Pri rezervácii uveďte jej číslo do poznámky.": "Please enter its number in the note when booking.",
+      "Pri rezervácii uveďte jej číslo do komentára.": "Please enter its number in the comment when booking.",
       "Adresa": "Address",
       "Slovensko": "Slovakia",
       "Navigovať": "Get directions",
@@ -2570,7 +2577,7 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
       "Pusti to": "Lass es",
       "po vode.": "fließen.",
       "Máte darčekovú poukážku?": "Haben Sie einen Geschenkgutschein?",
-      "Pri rezervácii uveďte jej číslo do poznámky.": "Bitte geben Sie bei der Buchung die Gutscheinnummer im Feld für Anmerkungen an.",
+      "Pri rezervácii uveďte jej číslo do komentára.": "Bitte geben Sie bei der Buchung die Gutscheinnummer im Kommentar an.",
       "Adresa": "Adresse",
       "Slovensko": "Slowakei",
       "Navigovať": "Route planen",
@@ -2692,7 +2699,7 @@ html{scroll-padding-top:calc(var(--hdr,88px) + 8px)}
       "Pusti to": "Відпусти це",
       "po vode.": "за водою.",
       "Máte darčekovú poukážku?": "Маєте подарунковий сертифікат?",
-      "Pri rezervácii uveďte jej číslo do poznámky.": "Під час бронювання вкажіть його номер у примітці.",
+      "Pri rezervácii uveďte jej číslo do komentára.": "Під час бронювання вкажіть його номер у коментарі.",
       "Adresa": "Адреса",
       "Slovensko": "Словаччина",
       "Navigovať": "Прокласти маршрут",
